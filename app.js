@@ -25,3 +25,19 @@ pause.addEventListener('click',()=>{const paused=document.querySelector('.marque
 for(const button of document.querySelectorAll('[data-album]')){
  button.addEventListener('click',()=>{const track=document.querySelector('#album-'+button.dataset.album);const card=track.querySelector('.album-photo');track.scrollBy({left:Number(button.dataset.direction)*(card.getBoundingClientRect().width+18),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
 }
+
+// Keep the fixed button off the hero and the final call to action.
+const sticky = document.querySelector('.mobile-cta')
+if (sticky && 'IntersectionObserver' in window) {
+  const limits = [document.querySelector('.hero-copy'),document.querySelector('#contact')]
+  const visible = new Set(limits)
+  const observer = new IntersectionObserver(items => {
+    for(const item of items) {
+      if (item.isIntersecting) visible.add(item.target)
+      else visible.delete(item.target)
+    }
+    sticky.hidden = visible.size > 0
+  })
+  sticky.hidden = true
+  limits.forEach(el=>observer.observe(el))
+}
